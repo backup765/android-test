@@ -1,0 +1,4 @@
+{
+  "name": "Android Codespace",
+  "postCreateCommand": "bash .devcontainer/setup-android.sh"
+}
