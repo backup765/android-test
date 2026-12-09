@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-12-04",
+  "sets": [
+    {
+      "code": "TRK",
+      "name": "TRK Set",
+      "version": 1,
+      "zip_url": " https://github.com/backup765/android-test/releases/download/set-trk-v1/TRK-set.zip"
+    }
+  ]
+}

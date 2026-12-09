@@ -1,0 +1,78 @@
+name: Fetch and Publish Card Set
+
+on:
+  workflow_dispatch:
+    inputs:
+      set_code:
+        description: "3-letter set code (e.g. TRK, FRA)"
+        required: true
+        type: string
+      version:
+        description: "Set version number"
+        required: true
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-set:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install requests
+
+      - name: Download set images and generate manifest.json
+        run: |
+          CODE_UPPER=$(echo "${{ inputs.set_code }}" | tr '[:lower:]' '[:upper:]')
+          python3 scripts/fetch_set.py "$CODE_UPPER" --out dist-sets
+
+      - name: Package set zip archive
+        run: |
+          CODE_UPPER=$(echo "${{ inputs.set_code }}" | tr '[:lower:]' '[:upper:]')
+          cd dist-sets
+          zip -r "${CODE_UPPER}-set.zip" "$CODE_UPPER"
+
+      - name: Create or update GitHub Release and upload zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CODE_UPPER=$(echo "${{ inputs.set_code }}" | tr '[:lower:]' '[:upper:]')
+          CODE_LOWER=$(echo "${{ inputs.set_code }}" | tr '[:lower:]' '[:upper:]' | tr '[:upper:]' '[:lower:]')
+          TAG="set-${CODE_LOWER}-v${{ inputs.version }}"
+          ZIP_PATH="dist-sets/${CODE_UPPER}-set.zip"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP_PATH" --clobber
+          else
+            gh release create "$TAG" "$ZIP_PATH" \
+              --title "Set ${CODE_UPPER} v${{ inputs.version }}" \
+              --notes "Automated card images and manifest.json for ${CODE_UPPER}"
+          fi
+
+      - name: Update sets-index.json and commit
+        run: |
+          CODE_UPPER=$(echo "${{ inputs.set_code }}" | tr '[:lower:]' '[:upper:]')
+          CODE_LOWER=$(echo "${{ inputs.set_code }}" | tr '[:lower:]' '[:upper:]' | tr '[:upper:]' '[:lower:]')
+          TAG="set-${CODE_LOWER}-v${{ inputs.version }}"
+          ZIP_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/${CODE_UPPER}-set.zip"
+
+          python3 scripts/update_index.py "$CODE_UPPER" "$ZIP_URL" \
+            --version "${{ inputs.version }}" \
+            --file sets-index.json
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sets-index.json
+          git diff --staged --quiet || git commit -m "Update sets-index.json for ${CODE_UPPER} v${{ inputs.version }}"
+          git push
