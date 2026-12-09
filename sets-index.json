@@ -2,6 +2,12 @@
   "updated_at": "2026-12-09",
   "sets": [
     {
+      "code": "FRA",
+      "name": "FRA Set",
+      "version": 1,
+      "zip_url": "https://github.com/backup765/android-test/releases/download/set-fra-v1/FRA-set.zip"
+    },
+    {
       "code": "TRK",
       "name": "TRK Set",
       "version": 2,
