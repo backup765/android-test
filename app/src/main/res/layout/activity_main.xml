@@ -8,24 +8,18 @@
     android:paddingTop="50dp"
     android:paddingBottom="20dp">
 
-    <Spinner
-        android:id="@+id/codeSpinner"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end" />
-
     <LinearLayout
         android:id="@+id/checkboxGridContainer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="84dp"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
         <!-- WUBRGC Image Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -41,23 +35,24 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <CheckBox android:id="@+id/cb_r1_c1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r1_c2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r1_c3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r1_c4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r1_c5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r1_c6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r1_c1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r1_c2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r1_c3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r1_c4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r1_c5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r1_c6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
         </LinearLayout>
 
         <!-- Image Row mv0-mv6 above Row 2 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="10dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -96,67 +91,128 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <CheckBox android:id="@+id/cb_r2_c1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r2_c2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r2_c3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r2_c4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r2_c5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
-            <CheckBox android:id="@+id/cb_r2_c6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r2_c1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r2_c2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r2_c3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r2_c4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r2_c5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
+            <CheckBox android:id="@+id/cb_r2_c6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:minWidth="0dp" android:minHeight="0dp" android:paddingVertical="6dp" android:scaleX="1.6" android:scaleY="1.6" />
         </LinearLayout>
 
-        <!-- Row 3 Group (8 labeled checkboxes split across two 4-item rows so text stays readable) -->
+        <!-- Row 3 Group (8 labeled checkboxes split across two 4-item rows) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="16dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <CheckBox android:id="@+id/cb_r3_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Creature" android:textSize="12sp" />
-            <CheckBox android:id="@+id/cb_r3_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Land" android:textSize="12sp" />
-            <CheckBox android:id="@+id/cb_r3_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Instant" android:textSize="12sp" />
-            <CheckBox android:id="@+id/cb_r3_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Sorcery" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Creature" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Land" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Instant" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Sorcery" android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="18dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <CheckBox android:id="@+id/cb_r3_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Enchantment" android:textSize="12sp" />
-            <CheckBox android:id="@+id/cb_r3_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Artifact" android:textSize="12sp" />
-            <CheckBox android:id="@+id/cb_r3_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Planeswalker" android:textSize="12sp" />
-            <CheckBox android:id="@+id/cb_r3_8" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="Battle" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Enchantment" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Artifact" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Planeswalker" android:textSize="12sp" />
+            <CheckBox android:id="@+id/cb_r3_8" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="4dp" android:paddingTop="8dp" android:paddingEnd="4dp" android:paddingBottom="8dp" android:text="Battle" android:textSize="12sp" />
         </LinearLayout>
-        
+
         <Button
-        android:id="@+id/btnDownloadTrk"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Download TRK" />
+            android:id="@+id/btnChangeSet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:paddingVertical="12dp"
+            android:text="Change Set" />
 
         <TextView
-        android:id="@+id/tvProgressStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Idle" />
-        
-        <ImageView
-        android:id="@+id/ivCardPreview"
-        android:layout_width="220dp"
-        android:layout_height="300dp"
-        android:layout_marginTop="12dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="Preview of downloaded card image"
-        android:scaleType="fitCenter" />
-        
+            android:id="@+id/tvProgressStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Idle" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/cardGridContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Row 1: slots 1-2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal">
+
+                    <ImageView android:id="@+id/iv_grid_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 1" android:scaleType="fitCenter" />
+                    <ImageView android:id="@+id/iv_grid_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 2" android:scaleType="fitCenter" />
+                </LinearLayout>
+
+                <!-- Row 2: slots 3-4 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal">
+
+                    <ImageView android:id="@+id/iv_grid_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 3" android:scaleType="fitCenter" />
+                    <ImageView android:id="@+id/iv_grid_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 4" android:scaleType="fitCenter" />
+                </LinearLayout>
+
+                <!-- Row 3: slots 5-6 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal">
+
+                    <ImageView android:id="@+id/iv_grid_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 5" android:scaleType="fitCenter" />
+                    <ImageView android:id="@+id/iv_grid_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 6" android:scaleType="fitCenter" />
+                </LinearLayout>
+
+                <!-- Row 4: slots 7-8 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal">
+
+                    <ImageView android:id="@+id/iv_grid_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 7" android:scaleType="fitCenter" />
+                    <ImageView android:id="@+id/iv_grid_8" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 8" android:scaleType="fitCenter" />
+                </LinearLayout>
+
+                <!-- Row 5: slots 9-10 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal">
+
+                    <ImageView android:id="@+id/iv_grid_9" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 9" android:scaleType="fitCenter" />
+                    <ImageView android:id="@+id/iv_grid_10" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:adjustViewBounds="true" android:contentDescription="Card result 10" android:scaleType="fitCenter" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
 
 </FrameLayout>
