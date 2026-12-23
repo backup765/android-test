@@ -30,6 +30,8 @@ class MainActivity : AppCompatActivity() {
 
     private val colorCodes = listOf("W", "U", "B", "R", "G", "C")
     private var remoteSets: List<RemoteSetEntry> = emptyList()
+    private var indexLoaded: Boolean = false
+    private var lastIndexError: String? = null
     private var currentManifest: SetManifest? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,6 +77,47 @@ class MainActivity : AppCompatActivity() {
         if (initialSet != null) {
             loadSetAndRender(initialSet)
         }
+
+        fetchSetsIndexOnceOnLaunch()
+    }
+
+    private fun fetchSetsIndexOnceOnLaunch() {
+        changeSetButton.isEnabled = false
+        setStatus("Fetching sets index...")
+
+        val fetchFuture = ioExecutor.submit<List<RemoteSetEntry>> {
+            downloader.fetchIndex(indexUrl)
+        }
+
+        ioExecutor.execute {
+            var fetchError: String? = null
+            var fetched: List<RemoteSetEntry> = emptyList()
+            try {
+                fetched = fetchFuture.get(8, TimeUnit.SECONDS)
+            } catch (_: TimeoutException) {
+                fetchFuture.cancel(true)
+                fetchError = "Timed out after 8s"
+            } catch (e: Exception) {
+                fetchError = e.cause?.message ?: e.message ?: "Unknown error"
+            }
+
+            runOnUiThread {
+                changeSetButton.isEnabled = true
+                if (fetchError == null) {
+                    remoteSets = fetched
+                    indexLoaded = true
+                    lastIndexError = null
+                    if (currentManifest == null) {
+                        setStatus("Loaded ${remoteSets.size} sets")
+                    }
+                } else {
+                    lastIndexError = fetchError
+                    if (currentManifest == null) {
+                        setStatus("Index error: $fetchError")
+                    }
+                }
+            }
+        }
     }
 
     private fun findInstalledSets(): List<String> {
@@ -87,41 +130,21 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openSetManagerDialog() {
-        changeSetButton.isEnabled = false
-        setStatus("Fetching sets index...")
+        val installedCodes = findInstalledSets().toSet()
+        val mergedEntries = buildMergedSetList(remoteSets, installedCodes)
 
-        val fetchFuture = ioExecutor.submit<List<RemoteSetEntry>> {
-            downloader.fetchIndex(indexUrl)
+        if (mergedEntries.isEmpty()) {
+            val msg = lastIndexError?.let { "Index error: $it" } ?: "No sets available"
+            setStatus(msg)
+            Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+            return
         }
 
-        ioExecutor.execute {
-            var fetchError: String? = null
-            try {
-                remoteSets = fetchFuture.get(8, TimeUnit.SECONDS)
-            } catch (_: TimeoutException) {
-                fetchFuture.cancel(true)
-                fetchError = "Timed out after 8s"
-            } catch (e: Exception) {
-                fetchError = e.cause?.message ?: e.message ?: "Unknown error"
-            }
-
-            val installedCodes = findInstalledSets().toSet()
-            val mergedEntries = buildMergedSetList(remoteSets, installedCodes)
-
-            runOnUiThread {
-                changeSetButton.isEnabled = true
-                if (fetchError != null && mergedEntries.isEmpty()) {
-                    setStatus("Index error: $fetchError")
-                    Toast.makeText(this, "Index error: $fetchError", Toast.LENGTH_LONG).show()
-                    return@runOnUiThread
-                }
-                setStatus(
-                    if (fetchError == null) "Loaded ${mergedEntries.size} sets"
-                    else "Index error ($fetchError) - showing ${mergedEntries.size} local sets"
-                )
-                showSetsAlertDialog(mergedEntries)
-            }
+        if (!indexLoaded && lastIndexError != null) {
+            setStatus("Offline/cached view (${mergedEntries.size} local sets)")
         }
+
+        showSetsAlertDialog(mergedEntries)
     }
 
     private fun buildMergedSetList(

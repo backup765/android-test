@@ -1,11 +1,17 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-23",
   "sets": [
     {
       "code": "FRA",
       "name": "FRA Set",
       "version": 1,
       "zip_url": "https://github.com/backup765/android-test/releases/download/set-fra-v1/FRA-set.zip"
+    },
+    {
+      "code": "SOS",
+      "name": "TEST",
+      "version": 1,
+      "zip_url": "https://github.com/backup765/android-test/releases/download/set-sos-v1/SOS-set.zip"
     },
     {
       "code": "TRK",
