@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -16,6 +17,14 @@ import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import android.app.Dialog
+import android.graphics.Bitmap
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.ViewConfiguration
+import android.view.Window
+import android.widget.FrameLayout
+import kotlin.math.hypot
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,9 +39,11 @@ class MainActivity : AppCompatActivity() {
 
     private val colorCodes = listOf("W", "U", "B", "R", "G", "C")
     private var remoteSets: List<RemoteSetEntry> = emptyList()
+    private val setSizeLabels: MutableMap<String, String> = mutableMapOf()
     private var indexLoaded: Boolean = false
     private var lastIndexError: String? = null
     private var currentManifest: SetManifest? = null
+    private var displayedCards: List<Any> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,8 +112,15 @@ class MainActivity : AppCompatActivity() {
                 fetchError = e.cause?.message ?: e.message ?: "Unknown error"
             }
 
+            val installedCodes = findInstalledSets().toSet()
+            val entriesForSizing = buildMergedSetList(fetched, installedCodes)
+            val computedSizes = computeSizeLabels(entriesForSizing)
+
             runOnUiThread {
                 changeSetButton.isEnabled = true
+                setSizeLabels.clear()
+                setSizeLabels.putAll(computedSizes)
+
                 if (fetchError == null) {
                     remoteSets = fetched
                     indexLoaded = true
@@ -118,6 +136,22 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun computeSizeLabels(entries: List<RemoteSetEntry>): Map<String, String> {
+        val labels = mutableMapOf<String, String>()
+        for (entry in entries) {
+            val code = entry.code.uppercase()
+            if (downloader.isSetInstalled(code)) {
+                labels[code] = downloader.formatBytesAsMb(downloader.installedSetSizeBytes(code))
+            } else {
+                val remoteBytes = downloader.fetchRemoteZipSizeBytes(entry.zipUrl)
+                if (remoteBytes != null) {
+                    labels[code] = downloader.formatBytesAsMb(remoteBytes)
+                }
+            }
+        }
+        return labels
     }
 
     private fun findInstalledSets(): List<String> {
@@ -144,7 +178,7 @@ class MainActivity : AppCompatActivity() {
             setStatus("Offline/cached view (${mergedEntries.size} local sets)")
         }
 
-        showSetsAlertDialog(mergedEntries)
+        showSetsAlertDialog(mergedEntries, setSizeLabels)
     }
 
     private fun buildMergedSetList(
@@ -168,7 +202,10 @@ class MainActivity : AppCompatActivity() {
         return byCode.values.toList()
     }
 
-    private fun showSetsAlertDialog(entries: List<RemoteSetEntry>) {
+    private fun showSetsAlertDialog(
+        entries: List<RemoteSetEntry>,
+        sizeLabels: Map<String, String>
+    ) {
         val scrollView = ScrollView(this)
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -182,6 +219,7 @@ class MainActivity : AppCompatActivity() {
             val code = entry.code.uppercase()
             val installed = downloader.isSetInstalled(code)
             val isCurrent = currentManifest?.setCode.equals(code, ignoreCase = true)
+            val sizeText = sizeLabels[code]
 
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -195,6 +233,9 @@ class MainActivity : AppCompatActivity() {
                     append(code)
                     if (entry.name.isNotBlank() && entry.name != "$code Set") {
                         append(" - ${entry.name}")
+                    }
+                    if (sizeText != null) {
+                        append(" ($sizeText)")
                     }
                     if (isCurrent) {
                         append(" (Active)")
@@ -241,6 +282,13 @@ class MainActivity : AppCompatActivity() {
             if (dir.exists()) {
                 dir.deleteRecursively()
             }
+            val remoteMatch = remoteSets.find { it.code.equals(setCode, ignoreCase = true) }
+            val remoteBytes = remoteMatch?.let { downloader.fetchRemoteZipSizeBytes(it.zipUrl) }
+            if (remoteBytes != null) {
+                setSizeLabels[setCode] = downloader.formatBytesAsMb(remoteBytes)
+            } else {
+                setSizeLabels.remove(setCode)
+            }
             val wasActive = currentManifest?.setCode.equals(setCode, ignoreCase = true)
             val fallbackSet = if (wasActive) findInstalledSets().firstOrNull() else null
             val fallbackManifest = fallbackSet?.let { downloader.loadManifest(it) }
@@ -264,12 +312,61 @@ class MainActivity : AppCompatActivity() {
 
     private fun downloadAndLoadSet(entry: RemoteSetEntry) {
         val code = entry.code.uppercase()
+
+        val dialogContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 36, 48, 24)
+        }
+
+        val stageView = TextView(this).apply {
+            text = "Preparing $code..."
+            textSize = 15f
+        }
+
+        val countView = TextView(this).apply {
+            text = "0 / 1"
+            textSize = 16f
+            setPadding(0, 12, 0, 12)
+        }
+
+        val progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = 1
+            progress = 0
+            isIndeterminate = false
+        }
+
+        dialogContainer.addView(stageView)
+        dialogContainer.addView(countView)
+        dialogContainer.addView(progressBar)
+
+        val downloadDialog = AlertDialog.Builder(this)
+            .setTitle("Downloading $code")
+            .setView(dialogContainer)
+            .setCancelable(false)
+            .create().apply {
+                setCanceledOnTouchOutside(false)
+                show()
+            }
+
         ioExecutor.execute {
             try {
-                runOnUiThread {
-                    statusText.text = "Downloading & extracting $code..."
+                downloader.downloadAndInstallSet(entry) { current, total, stage ->
+                    runOnUiThread {
+                        val safeTotal = total.coerceAtLeast(1)
+                        val safeCurrent = current.coerceIn(0, safeTotal)
+                        stageView.text = stage
+                        countView.text = if (stage.contains("MB")) {
+                            val mbPart = stage.substringAfter(":", "").trim()
+                            if (mbPart.isNotEmpty()) mbPart else "$safeCurrent / $safeTotal"
+                        } else {
+                            "$safeCurrent / $safeTotal"
+                        }
+                        progressBar.max = safeTotal
+                        progressBar.progress = safeCurrent
+                        statusText.text = "$code: ${countView.text}"
+                    }
                 }
-                downloader.downloadAndInstallSet(entry)
+                setSizeLabels[code] = downloader.formatBytesAsMb(downloader.installedSetSizeBytes(code))
                 val manifest = downloader.loadManifest(code)
                 runOnUiThread {
                     currentManifest = manifest
@@ -284,6 +381,12 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread {
                     statusText.text = "Download failed for $code: ${e.message}"
                     Toast.makeText(this, "Download failed: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+            } finally {
+                runOnUiThread {
+                    if (downloadDialog.isShowing) {
+                        downloadDialog.dismiss()
+                    }
                 }
             }
         }
@@ -368,15 +471,22 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            displayedCards = topTenCards
+
             runOnUiThread {
                 for (i in gridImageViews.indices) {
                     val iv = gridImageViews[i]
                     val bmp = bitmaps.getOrNull(i)
-                    if (bmp != null) {
+                    val card = topTenCards.getOrNull(i)
+                    if (bmp != null && card != null) {
                         iv.setImageBitmap(bmp)
                         iv.visibility = View.VISIBLE
+                        iv.setOnClickListener {
+                            showCardZoomDialog(bmp, card.name)
+                        }
                     } else {
                         iv.setImageBitmap(null)
+                        iv.setOnClickListener(null)
                         iv.visibility = View.GONE
                     }
                 }
@@ -385,6 +495,60 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    private fun showCardZoomDialog(bitmap: Bitmap, label: String) {
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        val overlay = FrameLayout(this).apply {
+            setBackgroundColor(0xCC000000.toInt())
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        val zoomView = PinchZoomImageView(this).apply {
+            setImageBitmap(bitmap)
+            contentDescription = label
+            val dm = resources.displayMetrics
+            val boxWidth = (dm.widthPixels * 0.88f).toInt()
+            val boxHeight = (dm.heightPixels * 0.72f).toInt()
+            layoutParams = FrameLayout.LayoutParams(boxWidth, boxHeight, Gravity.CENTER)
+        }
+
+        overlay.addView(zoomView)
+
+        var downX = 0f
+        var downY = 0f
+        val touchSlop = ViewConfiguration.get(this).scaledTouchSlop
+
+        overlay.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.x
+                    downY = event.y
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    val moved = hypot((event.x - downX).toDouble(), (event.y - downY).toDouble())
+                    val insideImage =
+                        event.x >= zoomView.left &&
+                            event.x <= zoomView.right &&
+                            event.y >= zoomView.top &&
+                            event.y <= zoomView.bottom
+                    if (moved <= touchSlop && !insideImage) {
+                        dialog.dismiss()
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+
+        dialog.setContentView(overlay)
+        dialog.show()
     }
 
     override fun onDestroy() {
